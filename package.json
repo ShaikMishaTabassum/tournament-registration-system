@@ -1,24 +1,65 @@
 {
   "name": "tournament-registration-system",
   "version": "1.0.0",
-  "description": "Tournament Registration & Leaderboard API",
+  "description": "Production-ready Tournament Registration and Leaderboard REST API built with Node.js, Express, Prisma, and PostgreSQL",
   "main": "src/server.js",
+
+  "type": "module",
+
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+
     "test": "jest",
+
     "lint": "eslint .",
     "format": "prettier --write .",
+
     "prisma:migrate": "prisma migrate dev",
     "prisma:generate": "prisma generate",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "prisma:seed": "node prisma/seed.js"
   },
+
   "keywords": [
+    "nodejs",
     "express",
-    "node",
-    "postgres",
-    "prisma"
+    "postgresql",
+    "prisma",
+    "rest-api",
+    "tournament",
+    "leaderboard"
   ],
+
   "author": "Shaik Misha Tabassum",
-  "license": "MIT"
+
+  "license": "MIT",
+
+  "dependencies": {
+    "@prisma/client": "^6.14.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "pino": "^9.9.0",
+    "pino-http": "^10.4.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.0.17"
+  },
+
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.0.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.7.0",
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.6.2",
+    "prisma": "^6.14.0",
+    "supertest": "^7.1.4"
+  },
+
+  "jest": {
+    "testEnvironment": "node"
+  }
 }
