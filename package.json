@@ -1,0 +1,24 @@
+{
+  "name": "tournament-registration-system",
+  "version": "1.0.0",
+  "description": "Tournament Registration & Leaderboard API",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "jest",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:generate": "prisma generate",
+    "prisma:studio": "prisma studio"
+  },
+  "keywords": [
+    "express",
+    "node",
+    "postgres",
+    "prisma"
+  ],
+  "author": "Shaik Misha Tabassum",
+  "license": "MIT"
+}
