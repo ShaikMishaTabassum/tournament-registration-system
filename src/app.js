@@ -1,67 +1,151 @@
-import express from 'express';
-import cors from 'cors';
-import pinoHttp from 'pino-http';
+import express from "express";
+import cors from "cors";
+import pinoHttp from "pino-http";
 
-import logger from './utils/logger.js';
+import logger from "./utils/logger.js";
 
-import notFound from './middleware/notFound.js';
-import errorHandler from './middleware/errorHandler.js';
+import notFound from "./middleware/notFound.js";
+import errorHandler from "./middleware/errorHandler.js";
 
+import authRoutes from "./routes/auth.routes.js";
+import playerRoutes from "./routes/player.routes.js";
+import tournamentRoutes from "./routes/tournament.routes.js";
+import registrationRoutes from "./routes/registration.routes.js";
+import scoreRoutes from "./routes/score.routes.js";
 
 const app = express();
 
 
-// Middleware
+// =================================
+// Global Middleware
+// =================================
 
 app.use(
-  cors(),
+    cors({
+        origin: "*",
+        methods: [
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE"
+        ],
+        allowedHeaders: [
+            "Content-Type",
+            "Authorization"
+        ]
+    })
 );
 
 app.use(
-  express.json(),
+    express.json()
 );
 
 app.use(
-  express.urlencoded({
-    extended: true,
-  }),
+    express.urlencoded({
+        extended: true
+    })
 );
-
 
 app.use(
-  pinoHttp({
-    logger,
-  }),
+    pinoHttp({
+        logger
+    })
 );
 
 
+// =================================
 // Health Check
+// =================================
 
-app.get('/health', (req, res) => {
+app.get(
+    "/health",
+    (req, res) => {
 
-  res.status(200).json({
+        res.status(200).json({
 
-    success: true,
+            success: true,
 
-    message:
-      'Tournament API is running',
+            message: "Tournament Registration API is running",
 
-    timestamp:
-      new Date().toISOString(),
+            timestamp: new Date().toISOString()
 
-  });
+        });
 
-});
+    }
+);
 
 
+// =================================
+// API Routes
+// =================================
+
+
+// ---------------------------------
+// Authentication APIs
+// ---------------------------------
+
+app.use(
+    "/api/auth",
+    authRoutes
+);
+
+
+// ---------------------------------
+// Player Management APIs
+// ---------------------------------
+
+app.use(
+    "/api/players",
+    playerRoutes
+);
+
+
+// ---------------------------------
+// Tournament Management APIs
+// ---------------------------------
+
+app.use(
+    "/api/tournaments",
+    tournamentRoutes
+);
+
+
+// ---------------------------------
+// Registration Management APIs
+// ---------------------------------
+
+app.use(
+    "/api/registrations",
+    registrationRoutes
+);
+
+
+// ---------------------------------
+// Score Management APIs
+// ---------------------------------
+
+app.use(
+    "/api/scores",
+    scoreRoutes
+);
+
+
+// =================================
 // 404 Handler
+// =================================
 
-app.use(notFound);
+app.use(
+    notFound
+);
 
 
-// Error Handler
+// =================================
+// Global Error Handler
+// =================================
 
-app.use(errorHandler);
-
+app.use(
+    errorHandler
+);
 
 export default app;
+
